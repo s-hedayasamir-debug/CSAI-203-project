@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Kanban Board{% endblock %}</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">Kanban Board</a>
+      <nav>
+        {% if session.get('user_id') %}
+          {% if session.get('role') == 'admin' %}
+            <a href="/admin/users">All users</a>
+          {% else %}
+            <a href="/projects/">My projects</a>
+          {% endif %}
+          <span class="user-name">{{ session.get('name') }}</span>
+          <a href="/logout">Log out</a>
+        {% else %}
+          <a href="/login">Log in</a>
+          <a href="/register">Register</a>
+        {% endif %}
+      </nav>
+    </header>
+    <main>{% block content %}{% endblock %}</main>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

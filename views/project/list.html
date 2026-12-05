@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}My projects{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>My projects</h1>
+  <a class="button" href="/projects/new">New project</a>
+</div>
+{% if projects %}
+<div class="project-grid">
+  {% for p in projects %}
+  <div class="card-box">
+    <h2>{{ p.name }}</h2>
+    <p class="muted">{{ 'Owner' if p.role == 'owner' else 'Member' }} &middot; {{ p.task_count }} tasks</p>
+    <p>{{ p.description }}</p>
+    <a href="/projects/{{ p.id }}">Open board</a>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card-box">
+  <p>You have no projects yet.</p>
+  <a class="button" href="/projects/new">New project</a>
+</div>
+{% endif %}
+{% endblock %}

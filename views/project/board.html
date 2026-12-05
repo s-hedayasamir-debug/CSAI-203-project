@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}{{ project.name }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ project.name }}</h1>
+    <p class="muted">{{ project.description }}</p>
+  </div>
+  <a href="/projects/">Back to my projects</a>
+</div>
+
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+<section class="card-box">
+  <h2>Members ({{ members|length }})</h2>
+  <ul class="member-list">
+    {% for m in members %}
+    <li>{{ m.user_name }} <span class="badge">{{ 'Owner' if m.role == 'owner' else 'Member' }}</span></li>
+    {% endfor %}
+  </ul>
+  {% if is_owner %}
+  <form method="post" action="/projects/{{ project.id }}/members" class="row-form">
+    <input type="text" name="email" placeholder="Member email" />
+    <button type="submit">Add member</button>
+  </form>
+  {% endif %}
+</section>
+
+<section class="card-box">
+  <h2>Add task</h2>
+  <form method="post" action="/tasks/create/{{ project.id }}" class="row-form">
+    <input type="text" name="title" placeholder="Task title" maxlength="100" />
+    <input type="text" name="description" placeholder="Description" />
+    <input type="date" name="due_date" title="Due date (optional)" />
+    <button type="submit">Add task</button>
+  </form>
+</section>
+
+<div class="columns">
+  {% for stage in stages %}
+  <div class="column" data-stage="{{ stage }}">
+    <h2>{{ stage }} (<span class="count">{{ tasks_by_stage[stage]|length }}</span>)</h2>
+    <div class="cards">
+      {% for t in tasks_by_stage[stage] %}
+      <div class="card" draggable="true" data-task-id="{{ t.id }}">
+        <strong>{{ t.title }}</strong>
+        {% if t.assignee_name %}<div class="muted">Assigned to {{ t.assignee_name }}</div>{% endif %}
+        {% if t.due_date %}<div class="muted">Due {{ t.due_date }}</div>{% endif %}
+        <span class="overdue-tag" {% if not t.is_overdue() %}hidden{% endif %}>OVERDUE</span>
+        <div><button type="button" class="small" onclick="document.getElementById('edit-{{ t.id }}').showModal()">Edit</button></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% for t in tasks %}
+<dialog id="edit-{{ t.id }}">
+  <h2>Edit task</h2>
+  <form method="post" action="/tasks/{{ t.id }}/edit">
+    <label>Title</label>
+    <input type="text" name="title" value="{{ t.title }}" maxlength="100" />
+    <label>Description</label>
+    <textarea name="description" rows="3">{{ t.description }}</textarea>
+    <button type="submit">Save changes</button>
+  </form>
+  <form method="post" action="/tasks/{{ t.id }}/due-date">
+    <label>Due date (leave empty to clear)</label>
+    <input type="date" name="due_date" value="{{ t.due_date or '' }}" />
+    <button type="submit">Save due date</button>
+  </form>
+  <button type="button" class="secondary" onclick="document.getElementById('edit-{{ t.id }}').close()">Cancel</button>
+</dialog>
+{% endfor %}
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/board.js"></script>
+{% endblock %}
