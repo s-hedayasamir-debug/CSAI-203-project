@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}My account{% endblock %}
+{% block content %}
+<h1>My account</h1>
+{% if message %}<p class="success">{{ message }}</p>{% endif %}
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+<section class="card-box">
+  <h2>Profile</h2>
+  <p class="muted">Email: {{ user.email }} &middot; Role: {{ user.role }}</p>
+  <form method="post" action="/account/name">
+    <label for="name">Full name</label>
+    <input type="text" id="name" name="name" value="{{ user.name }}" maxlength="100" />
+    <button type="submit">Save name</button>
+  </form>
+</section>
+
+<section class="card-box">
+  <h2>Change password</h2>
+  <form method="post" action="/account/password/code">
+    <p>We send a 6-digit code to your email. It is valid for 10 minutes.</p>
+    <button type="submit" class="secondary">Send me a code</button>
+  </form>
+  {% if code_sent %}
+  <form method="post" action="/account/password">
+    <label for="code">Verification code</label>
+    <input type="text" id="code" name="code" maxlength="6" autocomplete="off" />
+    <label for="new_password">New password (at least 8 characters)</label>
+    <input type="password" id="new_password" name="new_password" />
+    <label for="confirm_password">Confirm new password</label>
+    <input type="password" id="confirm_password" name="confirm_password" />
+    <button type="submit">Change password</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}
