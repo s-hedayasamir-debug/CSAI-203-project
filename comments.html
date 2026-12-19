@@ -1,0 +1,8 @@
+{% extends "collab/base.html" %}{% block title %}Comments{% endblock %}
+{% block body %}
+<h1>Comments on: {{ task.title }}</h1>
+<ul>{% for c in comments %}<li>[{{ c.created_at }}] user {{ c.user_id }}: {{ c.text }}</li>
+{% else %}<li>No comments yet.</li>{% endfor %}</ul>
+<form method="post"><textarea name="text" maxlength="500" required></textarea>
+<button type="submit">Add comment</button></form>
+{% endblock %}

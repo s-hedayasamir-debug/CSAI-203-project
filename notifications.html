@@ -1,0 +1,8 @@
+{% extends "collab/base.html" %}{% block title %}Notifications{% endblock %}
+{% block body %}
+<h1>Notifications</h1>
+<form method="post" action="/notifications/read-all?user_id={{ user_id }}"><button>Mark all as read</button></form>
+<ul>{% for n in notifications %}<li>{{ '✔' if n.is_read else '●' }} {{ n.message }} ({{ n.created_at }})
+{% if not n.is_read %}<form method="post" action="/notifications/{{ n.id }}/read?user_id={{ user_id }}" style="display:inline"><button>Mark read</button></form>{% endif %}</li>
+{% else %}<li>No notifications.</li>{% endfor %}</ul>
+{% endblock %}

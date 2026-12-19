@@ -1,0 +1,14 @@
+{% extends "collab/base.html" %}{% block title %}Search tasks{% endblock %}
+{% block body %}
+<h1>Search / Filter Tasks</h1>
+<form method="get">
+<input name="q" placeholder="keyword" value="{{ args.get('q','') }}">
+<select name="status"><option value="">Any status</option>
+{% for s in ['To Do','In Progress','Done'] %}<option {{ 'selected' if args.get('status')==s }}>{{ s }}</option>{% endfor %}</select>
+<select name="priority"><option value="">Any priority</option>
+{% for p in ['Low','Medium','High'] %}<option {{ 'selected' if args.get('priority')==p }}>{{ p }}</option>{% endfor %}</select>
+<input name="assignee" placeholder="assignee id" value="{{ args.get('assignee','') }}">
+<button>Search</button></form>
+<ul>{% for t in tasks %}<li>#{{ t.id }} {{ t.title }} - {{ t.status }} / {{ t.priority }} (assignee {{ t.assignee_id }})
+<a href="/tasks/{{ t.id }}/comments">comments</a></li>{% else %}<li>No tasks found.</li>{% endfor %}</ul>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "collab/base.html" %}{% block title %}Activity{% endblock %}
+{% block body %}
+<h1>Activity log - project {{ project_id }}</h1>
+<table border="1"><tr><th>Time</th><th>User</th><th>Action</th><th>Details</th></tr>
+{% for l in logs %}<tr><td>{{ l.created_at }}</td><td>{{ l.user_id }}</td><td>{{ l.action }}</td><td>{{ l.details }}</td></tr>
+{% else %}<tr><td colspan="4">No activity yet.</td></tr>{% endfor %}</table>
+{% endblock %}

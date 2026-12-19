@@ -1,0 +1,4 @@
+id,project_id,title,description,status,priority,assignee_id,due_date
+1,1,Design login page,Wireframe and HTML,To Do,High,2,2026-12-25
+2,1,Setup database,Create CSV schema,In Progress,Medium,3,2026-12-22
+3,1,Write SRS,Phase 2 document,Done,Low,2,2026-12-01
