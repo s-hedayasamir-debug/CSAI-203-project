@@ -1,1 +1,2 @@
 # CSAI-203-project
+-App factory notes
